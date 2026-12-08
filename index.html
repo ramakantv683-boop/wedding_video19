@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101018">
+
+<title>WEDDING VIDEO 19 | Video Catalogue</title>
+
+<style>
+:root {
+  --bg: #101018;
+  --card: #1b1b27;
+  --gold: #d9b46b;
+  --text: #ffffff;
+  --muted: #aaaabb;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+header {
+  padding: 28px 16px;
+  text-align: center;
+  background: linear-gradient(135deg,#25202a,#11111b);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-size: clamp(23px,5vw,38px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+.instagram {
+  display: inline-block;
+  margin-top: 15px;
+  color: white;
+  text-decoration: none;
+  border: 1px solid var(--gold);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+.container {
+  width: min(1100px,94%);
+  margin: auto;
+}
+
+.intro {
+  text-align: center;
+  padding: 35px 10px 25px;
+}
+
+.intro h1 {
+  font-size: clamp(23px,4vw,32px);
+  margin-bottom: 10px;
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.search-box {
+  width: 100%;
+  max-width: 500px;
+  display: block;
+  margin: 22px auto;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-box:focus {
+  border-color: var(--gold);
+}
+
+.categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 8px 2px 18px;
+  scrollbar-width: thin;
+}
+
+.category-btn {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  color: white;
+  background: var(--card);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.category-btn.active {
+  background: var(--gold);
+  color: #151515;
+  border-color: var(--gold);
+  font-weight: bold;
+}
+
+.catalogue-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 2px 18px;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.catalogue-info strong {
+  color: var(--gold);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+  padding-bottom: 40px;
+}
+
+.video-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform .2s,border-color .2s;
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+
+.thumbnail {
+  position: relative;
+  aspect-ratio: 16/10;
+  background: linear-gradient(135deg,#443342,#181823);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-icon {
+  position: absolute;
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: rgba(217,180,107,.95);
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  border: none;
+}
+
+.placeholder {
+  color: var(--gold);
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.code {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 11px;
+  border: 1px solid rgba(217,180,107,.4);
+  padding: 5px 9px;
+  border-radius: 5px;
+  margin-bottom: 9px;
+}
+
+.card-content h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+  line-height: 1.4;
+}
+
+.card-category {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0;
+}
+
+.price {
+  font-size: 18px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 5px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.watch-btn {
+  color: white;
+  background: #30303e;
+  border: 1px solid #484858;
+}
+
+.order-btn {
+  color: #111;
+  background: var(--gold);
+}
+
+.empty {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 50px 10px;
+  color: var(--muted);
+}
+
+.order-section {
+  text-align: center;
+  padding: 40px 18px;
+  background: linear-gradient(135deg,#29212b,#181823);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.order-section h2 {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.order-section p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.whatsapp-btn {
+  display: inline-block;
+  padding: 14px 24px;
+  background: #25D366;
+  color: #071b0e;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 9px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+/* VIDEO POPUP */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,.92);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-box {
+  width: min(750px,100%);
+  background: #1b1b27;
+  border-radius: 14px;
+  padding: 15px;
+  position: relative;
+}
+
+.modal-media {
+  width: 100%;
+  min-height: 240px;
+  max-height: 70vh;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal video,
+.modal iframe {
+  width: 100%;
+  height: 60vh;
+  max-height: 70vh;
+  border: 0;
+  background: #000;
+}
+
+.close-btn {
+  position: absolute;
+  right: 12px;
+  top: -42px;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.modal-title {
+  padding: 12px 0 3px;
+  color: var(--gold);
+}
+
+@media(max-width:700px) {
+  .grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 11px;
+  }
+
+  .card-content {
+    padding: 11px;
+  }
+
+  .card-content h3 {
+    font-size: 14px;
+  }
+
+  .price {
+    font-size: 16px;
+  }
+
+  .btn {
+    font-size: 11px;
+    padding: 10px 3px;
+  }
+}
+
+@media(max-width:350px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">WEDDING VIDEO 19</div>
+  <div class="tagline">Creative Invitations • Special Moments • Memories</div>
+
+  <a class="instagram"
+     href="https://www.instagram.com/wedding_video19/"
+     target="_blank"
+     rel="noopener">
+    Instagram @wedding_video19
+  </a>
+</header>
+
+<main class="container">
+
+  <section class="intro">
+    <h1>Our Video Catalogue</h1>
+    <p>Choose your favourite design and make your special moments unforgettable.</p>
+
+    <input
+      type="search"
+      id="search"
+      class="search-box"
+      placeholder="Search by code or video name..."
+      aria-label="Search catalogue"
+    >
+  </section>
+
+  <nav class="categories" id="categories" aria-label="Video categories"></nav>
+
+  <div class="catalogue-info">
+    <span>Explore Our Designs</span>
+    <span id="count">0 Designs</span>
+  </div>
+
+  <section class="grid" id="catalogue"></section>
+
+</main>
+
+<section class="order-section">
+  <h2>Ready to Order?</h2>
+
+  <p>
+    Choose your favourite video design.<br>
+    Send its Code and Name to us on WhatsApp.<br>
+    We will help you with your order.
+  </p>
+
+  <a href="#" class="whatsapp-btn" id="mainWhatsapp">
+    WhatsApp to Order
+  </a>
+</section>
+
+<footer>
+  <strong>WEDDING VIDEO 19</strong><br>
+  Instagram: @wedding_video19<br>
+  © <span id="year"></span> All Rights Reserved.
+</footer>
+
+<!-- VIDEO PREVIEW POPUP -->
+
+<div class="modal" id="videoModal" role="dialog"
+     aria-modal="true" aria-label="Video preview">
+
+  <div class="modal-box">
+    <button class="close-btn" id="closeModal"
+            aria-label="Close preview">&times;</button>
+
+    <div class="modal-media" id="modalMedia"></div>
+
+    <h3 class="modal-title" id="modalTitle"></h3>
+  </div>
+</div>
+
+<script>
+
+/* =====================================
+   IMPORTANT SETTINGS
+===================================== */
+
+// 1. WhatsApp number (Country code 91 ke saath)
+const WHATSAPP_NUMBER = "918840137734";
+
+// 2. Published Google Sheet CSV URL
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQo31JUdnzPK0Rd7y9fjGCK5DOSWvWSJN3iAxPDbXIExosmKpXxm132LsYY4gqtJAEJMuho8xBt7Z3u/pub?gid=0&single=true&output=csv";
+
+// 3. Default categories (Sheet me naye categories aayenge to wo bhi add ho jayenge)
+const baseCategories = [
+  "All",
+  "01 – Wedding",
+  "02 – Engagement",
+  "03 – Birthday",
+  "04 – Anniversary",
+  "05 – Baby Shower",
+  "06 – Other"
+];
+
+// 4. Fallback catalogue data (agar Google Sheet me data na ho ya load na ho paaye)
+const fallbackVideos = [
+  {
+    code: "WV001",
+    name: "Royal Wedding Invitation",
+    category: "01 – Wedding",
+    price: 499,
+    thumbnail: "",
+    video: ""
+  },
+  {
+    code: "WV002",
+    name: "Luxury Wedding Invitation",
+    category: "01 – Wedding",
+    price: 599,
+    thumbnail: "",
+    video: ""
+  },
+  {
+    code: "WV003",
+    name: "Beautiful Engagement Invitation",
+    category: "02 – Engagement",
+    price: 399,
+    thumbnail: "",
+    video: ""
+  },
+  {
+    code: "WV004",
+    name: "Royal Birthday Invitation",
+    category: "03 – Birthday",
+    price: 299,
+    thumbnail: "",
+    video: ""
+  },
+  {
+    code: "WV005",
+    name: "First Birthday Special",
+    category: "03 – Birthday",
+    price: 349,
+    thumbnail: "",
+    video: ""
+  },
+  {
+    code: "WV006",
+    name: "Wedding Anniversary Video",
+    category: "04 – Anniversary",
+    price: 299,
+    thumbnail: "",
+    video: ""
+  },
+  {
+    code: "WV007",
+    name: "Baby Shower Invitation",
+    category: "05 – Baby Shower",
+    price: 399,
+    thumbnail: "",
+    video: ""
+  },
+  {
+    code: "WV008",
+    name: "Special Celebration Video",
+    category: "06 – Other",
+    price: 249,
+    thumbnail: "",
+    video: ""
+  }
+];
+
+/* =====================================
+   WEBSITE FUNCTIONALITY
+===================================== */
+
+const catalogue = document.getElementById("catalogue");
+const categoryBox = document.getElementById("categories");
+const search = document.getElementById("search");
+const count = document.getElementById("count");
+
+const modal = document.getElementById("videoModal");
+const modalMedia = document.getElementById("modalMedia");
+const modalTitle = document.getElementById("modalTitle");
+
+let videos = [...fallbackVideos];
+let categories = [...baseCategories];
+let selectedCategory = "All";
+
+/* CSV PARSER & GOOGLE SHEET LOADER */
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let current = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+
+    if (ch === '"') {
+      if (inQuotes && next === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === "," && !inQuotes) {
+      row.push(current.trim());
+      current = "";
+    } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+      if (ch === "\r" && next === "\n") i++;
+      row.push(current.trim());
+      if (row.some(cell => cell !== "")) rows.push(row);
+      row = [];
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+
+  if (current.length > 0 || row.length > 0) {
+    row.push(current.trim());
+    if (row.some(cell => cell !== "")) rows.push(row);
+  }
+
+  return rows;
+}
+
+function cleanPrice(rawPrice) {
+  if (!rawPrice) return 499;
+  const numeric = String(rawPrice).replace(/[^\d.]/g, "");
+  return numeric ? numeric : rawPrice;
+}
+
+function extractYouTubeId(url) {
+  if (!url) return null;
+  const match = String(url).match(
+    /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([A-Za-z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+}
+
+function formatPriceText(price) {
+  const str = String(price).trim();
+  return str.startsWith("₹") || str.toLowerCase().startsWith("rs") ? str : "₹" + str;
+}
+
+async function loadFromGoogleSheet() {
+  if (!SHEET_CSV_URL || SHEET_CSV_URL.includes("YOUR_")) return;
+
+  try {
+    const cacheBustUrl =
+      SHEET_CSV_URL + (SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+    const res = await fetch(cacheBustUrl);
+    if (!res.ok) throw new Error("Network error while fetching sheet");
+
+    const csvText = await res.text();
+    const rows = parseCSV(csvText);
+    if (rows.length <= 1) return;
+
+    const header = rows[0].map(h => h.toLowerCase().replace(/\s+/g, "_"));
+    const hasHeaderNames =
+      header.includes("code") || header.includes("title") || header.includes("category");
+
+    const dataRows = hasHeaderNames ? rows.slice(1) : rows;
+
+    const parsedItems = dataRows
+      .map(r => {
+        // Supports sheet columns: Category, Code, Title, Price, Video_Link (or Thumbnail)
+        const category = r[0] || "06 – Other";
+        const code = r[1] || "";
+        const name = r[2] || "";
+        const price = cleanPrice(r[3]);
+        const videoUrl = r[4] || "";
+        const thumbUrl = r[5] || "";
+
+        const ytId = extractYouTubeId(videoUrl);
+        const computedThumb =
+          thumbUrl || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
+
+        return {
+          code,
+          name,
+          category,
+          price,
+          thumbnail: computedThumb,
+          video: videoUrl
+        };
+      })
+      .filter(item => item.code || item.name);
+
+    if (parsedItems.length > 0) {
+      videos = parsedItems;
+
+      const sheetCategories = videos.map(v => v.category).filter(Boolean);
+      categories = ["All", ...new Set([...baseCategories.slice(1), ...sheetCategories])];
+
+      if (!categories.includes(selectedCategory)) {
+        selectedCategory = "All";
+      }
+
+      renderCategories();
+      renderCatalogue();
+    }
+  } catch (err) {
+    console.warn("Using fallback designs because sheet fetch failed:", err);
+  }
+}
+
+/* WHATSAPP */
+
+function whatsappReady() {
+  return /^91[0-9]{10}$/.test(WHATSAPP_NUMBER);
+}
+
+function sendOrder(item) {
+  if (!whatsappReady()) {
+    alert("Please add your correct WhatsApp number in the code first.");
+    return;
+  }
+
+  const message =
+    "Hello WEDDING VIDEO 19!\n\n" +
+    "I want to order this design:\n\n" +
+    "Code: " + item.code + "\n" +
+    "Name: " + item.name + "\n" +
+    "Category: " + item.category + "\n" +
+    "Price: " + formatPriceText(item.price) + "\n\n" +
+    "Please share the details.";
+
+  const url =
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank", "noopener");
+}
+
+/* CATEGORY BUTTONS */
+
+function renderCategories() {
+  categoryBox.innerHTML = "";
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+
+    button.className =
+      "category-btn" +
+      (selectedCategory === category ? " active" : "");
+
+    button.textContent = category;
+
+    button.addEventListener("click", () => {
+      selectedCategory = category;
+      renderCategories();
+      renderCatalogue();
+    });
+
+    categoryBox.appendChild(button);
+  });
+}
+
+/* CATALOGUE CARDS */
+
+function renderCatalogue() {
+  catalogue.innerHTML = "";
+
+  const query = search.value.trim().toLowerCase();
+
+  const filtered = videos.filter(item => {
+    const matchesCategory =
+      selectedCategory === "All" ||
+      item.category === selectedCategory;
+
+    const matchesSearch =
+      item.name.toLowerCase().includes(query) ||
+      item.code.toLowerCase().includes(query);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  count.textContent = filtered.length + " Designs";
+
+  if (filtered.length === 0) {
+    catalogue.innerHTML =
+      '<div class="empty">No designs found. Try another search.</div>';
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "video-card";
+
+    const thumbnail = document.createElement("div");
+    thumbnail.className = "thumbnail";
+
+    if (item.thumbnail) {
+      const img = document.createElement("img");
+      img.src = item.thumbnail;
+      img.alt = item.name;
+      img.loading = "lazy";
+
+      img.onerror = () => {
+        img.remove();
+        thumbnail.insertAdjacentHTML(
+          "afterbegin",
+          '<div class="placeholder">WV19</div>'
+        );
+      };
+
+      thumbnail.appendChild(img);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "placeholder";
+      placeholder.textContent = "WV19";
+      thumbnail.appendChild(placeholder);
+    }
+
+    const play = document.createElement("button");
+    play.className = "play-icon";
+    play.type = "button";
+    play.textContent = "▶";
+    play.setAttribute("aria-label", "Preview " + item.name);
+
+    play.addEventListener("click", () => openPreview(item));
+
+    thumbnail.appendChild(play);
+
+    const content = document.createElement("div");
+    content.className = "card-content";
+
+    const code = document.createElement("span");
+    code.className = "code";
+    code.textContent = "CODE: " + item.code;
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const category = document.createElement("div");
+    category.className = "card-category";
+    category.textContent = item.category;
+
+    const priceRow = document.createElement("div");
+    priceRow.className = "price-row";
+
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = formatPriceText(item.price);
+
+    priceRow.appendChild(price);
+
+    const buttons = document.createElement("div");
+    buttons.className = "buttons";
+
+    const watch = document.createElement("button");
+    watch.className = "btn watch-btn";
+    watch.textContent = "▶ Watch";
+    watch.type = "button";
+    watch.addEventListener("click", () => openPreview(item));
+
+    const order = document.createElement("button");
+    order.className = "btn order-btn";
+    order.textContent = "Order";
+    order.type = "button";
+    order.addEventListener("click", () => sendOrder(item));
+
+    buttons.append(watch, order);
+
+    content.append(code, title, category, priceRow, buttons);
+
+    card.append(thumbnail, content);
+
+    catalogue.appendChild(card);
+  });
+}
+
+/* VIDEO PREVIEW */
+
+function openPreview(item) {
+  if (!item.video) {
+    alert(
+      "Video preview is not available yet.\n" +
+      "Please add the video link in your Google Sheet."
+    );
+    return;
+  }
+
+  modalMedia.innerHTML = "";
+  const ytId = extractYouTubeId(item.video);
+
+  if (ytId) {
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+    modalMedia.appendChild(iframe);
+  } else {
+    const videoEl = document.createElement("video");
+    videoEl.src = item.video;
+    videoEl.controls = true;
+    videoEl.playsInline = true;
+    modalMedia.appendChild(videoEl);
+    videoEl.play().catch(() => {
+      // User can press play manually.
+    });
+  }
+
+  modalTitle.textContent = item.name + (item.code ? ` (${item.code})` : "");
+  modal.classList.add("show");
+}
+
+function closePreview() {
+  modalMedia.innerHTML = "";
+  modal.classList.remove("show");
+}
+
+document.getElementById("closeModal")
+  .addEventListener("click", closePreview);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) {
+    closePreview();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closePreview();
+  }
+});
+
+/* SEARCH */
+
+search.addEventListener("input", renderCatalogue);
+
+/* MAIN WHATSAPP BUTTON */
+
+document.getElementById("mainWhatsapp")
+  .addEventListener("click", event => {
+    event.preventDefault();
+
+    if (!whatsappReady()) {
+      alert("Please add your correct WhatsApp number in the code first.");
+      return;
+    }
+
+    const message =
+      "Hello WEDDING VIDEO 19!\n" +
+      "I want to explore your video catalogue. Please share details.";
+
+    const url =
+      "https://wa.me/" +
+      WHATSAPP_NUMBER +
+      "?text=" +
+      encodeURIComponent(message);
+
+    window.open(url, "_blank", "noopener");
+  });
+
+/* INITIALIZE */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+renderCategories();
+renderCatalogue();
+loadFromGoogleSheet();
+
+</script>
+
+</body>
+</html>
